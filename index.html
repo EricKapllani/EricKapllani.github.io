@@ -1,0 +1,291 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Engineering project portfolio for ENG ME 360 Electromechanical Design.">
+<title>Eric Kapllani | ENG ME 360 Engineering Portfolio</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="site-header"><h1>Eric Kapllani</h1><p>Boston University</p><p class="course">ENG ME 360 — Electromechanical Design</p></header>
+<main>
+<article id="project-1">
+<p class="eyebrow">Project 01</p><h2>Automated Cake Decorating Machine</h2>
+<p class="description">Collaborating with a three-person team, I helped build a two-axis cake decorating machine using belt-driven motion. I modeled mounts in Onshape to integrate stepper motors, pulleys, belts, and an ACME screw for frosting extrusion. Image outlines were converted into G-code using F-Engrave to produce recognizable frosting designs.</p>
+<section><h3>Mechanical Design &amp; Final Assembly</h3><div class="grid build-grid"><figure><figcaption>Onshape CAD — Frosting Extrusion Assembly</figcaption><a class="image-link" href="cake-decorator-cad.webp" target="_blank" rel="noopener"><img src="cake-decorator-cad.webp" alt="CAD model of the motor-driven frosting extrusion assembly" width="782" height="906" loading="lazy"></a></figure><figure><figcaption>Completed Cake Decorating Machine</figcaption><a class="image-link" href="cake-decorator-build.webp" target="_blank" rel="noopener"><img src="cake-decorator-build.webp" alt="Physical build with aluminum frame, belt-driven platform and frosting syringe" width="1536" height="2048" loading="lazy"></a></figure></div></section>
+<section><h3>G-code Processing &amp; Control</h3><p>The Python script processes F-Engrave toolpaths and adjusts frosting extrusion based on the distance traveled.</p><details><summary>View Python source code <span>FengraveToFrosting_arcs.py</span></summary><pre tabindex="0"><code>import pandas as pd
+import numpy as np
+# define volume of frosting per inch traveled
+FrostPerDist = 1
+#how much z moves per mm traveled
+total_frost = 100 #mm
+#define the pendown dist
+PenDownZ = -2
+
+tot_dist = 0
+
+# end ratio of end effector distance traveled to inputted distance
+ScrewRatio = 8/32
+prev_x = 0
+prev_y = 0
+prev_z = 0
+
+cur_x = 0
+cur_y = 0
+cur_z = 0
+froster_z = 0
+
+# define data frame that will hold all of the schtuff
+rows = []
+
+df = pd.DataFrame(rows)
+
+import re
+
+# get&#x27;s x y and z using radix or smth
+def get_x(line):
+    match = re.search(r&quot;X([-+]?(?:\d+(?:\.\d*)?|\.\d+))&quot;, line)
+
+    if match:
+        return float(match.group(1))
+
+    return None
+
+def get_y(line):
+    match = re.search(r&quot;Y([-+]?(?:\d+(?:\.\d*)?|\.\d+))&quot;, line)
+
+    if match:
+        return float(match.group(1))
+
+    return None
+
+def get_z(line):
+    match = re.search(r&quot;Z([-+]?(?:\d+(?:\.\d*)?|\.\d+))&quot;, line)
+
+    if match:
+        return float(match.group(1))
+
+    return None
+
+def get_axis(line, axis):
+    match = re.search(
+        rf&quot;{axis}([-+]?(?:\d+(?:\.\d*)?|\.\d+))&quot;,
+        line,
+    )
+
+    if match:
+        return float(match.group(1))
+
+    return None
+
+def set_z(line, z_value):
+    z_word = f&quot;Z{z_value:.4f}&quot;
+    if re.search(r&quot;Z[-+]?(?:\d+(?:\.\d*)?|\.\d+)&quot;, line):
+        return re.sub(
+            r&quot;Z[-+]?(?:\d+(?:\.\d*)?|\.\d+)&quot;,
+            z_word,
+            line,
+            count=1,
+        )
+
+    return line.rstrip(&quot;\r\n&quot;) + f&quot; {z_word}\n&quot;
+
+
+CurLine = 0
+# updates cur_pos and prev_pos
+def parseLine(line):
+    global cur_x, cur_y, cur_z, froster_z, tot_dist, rows, prev_x, prev_y, prev_z
+
+    # technically not needed, but makes life easier and this ain&#x27;t c so who needs to optimize
+    prev_x = cur_x
+    prev_y = cur_y 
+    prev_z = cur_z
+    penDown = False # indicates of the pen is down
+
+    command = re.search(r&quot;(?:^|\s)G([0-3])(?:\s|$)&quot;, line)
+    if command:
+        g_code = int(command.group(1))
+
+        if &quot;X&quot; in line:
+            cur_x = get_x(line)
+        if &#x27;Y&#x27; in line:
+            cur_y = get_y(line)
+        if &#x27;Z&#x27; in line:
+            cur_z = get_z(line)
+
+        #check if the pen is down
+        if cur_z == PenDownZ:
+            penDown = True
+
+        if g_code in (0, 1):
+            move_dist = np.sqrt(
+                (cur_x-prev_x)**2 + (cur_y-prev_y)**2
+            )
+        else:
+            # I and J specify the arc center relative to the start position.
+            center_x = prev_x + (get_axis(line, &quot;I&quot;) or 0)
+            center_y = prev_y + (get_axis(line, &quot;J&quot;) or 0)
+            start_angle = np.arctan2(prev_y-center_y, prev_x-center_x)
+            end_angle = np.arctan2(cur_y-center_y, cur_x-center_x)
+            angle = end_angle - start_angle
+
+            if g_code == 2:  # clockwise
+                if angle &gt;= 0:
+                    angle -= 2 * np.pi
+            else:  # counterclockwise
+                if angle &lt;= 0:
+                    angle += 2 * np.pi
+
+            radius = np.hypot(prev_x-center_x, prev_y-center_y)
+            arc_dist = radius * abs(angle)
+            move_dist = np.hypot(arc_dist, cur_z-prev_z)
+
+        tot_dist += move_dist
+        if penDown:
+            froster_z += move_dist * FrostPerDist * ScrewRatio
+
+        updated_command = set_z(line, froster_z)
+        rows.append({
+            &quot;gcode&quot;: line.rstrip(&quot;\r\n&quot;),
+            &quot;x&quot;: cur_x,
+            &quot;y&quot;: cur_y,
+            &quot;z&quot;: cur_z,
+            &quot;distance_moved&quot;: move_dist,
+            &quot;pen_down&quot;: penDown,
+            &quot;z_command&quot;: froster_z,
+            &quot;updated_gcode&quot;: updated_command.rstrip(&quot;\r\n&quot;),
+        })
+        return updated_command
+    return False
+    
+filename = input(&quot;Enter the name of the gcode file: &quot;)
+
+with open(filename, &quot;r&quot;) as originalFile, open(
+    &quot;frosting_&quot; + filename, &quot;w&quot;
+) as newFile:
+    for line_num, line in enumerate(originalFile):
+        CurLine = line_num
+        updated_command = parseLine(line)
+        if updated_command is False:
+            updated_command = line
+        newFile.write(updated_command.rstrip(&quot;\r\n&quot;) + &quot;\n&quot;)
+
+df = pd.DataFrame(rows)
+df.to_csv(&quot;debug_&quot; + filename, index=False)
+# see if we have enough frosting
+
+print(f&quot;Total distance traveled: {tot_dist:.4f} inches&quot;)
+print(f&quot;Total frosting used: {tot_dist * FrostPerDist:.4f} inches&quot;)
+if tot_dist * FrostPerDist &gt; total_frost:
+    FrostPerDist = total_frost / tot_dist # just use less I guess lol</code></pre></details><a class="file-link" href="FengraveToFrosting_arcs.py" download>Download source code</a></section>
+</article>
+<article id="project-2">
+<p class="eyebrow">Project 02 · Final Project</p><h2>Motor Speed Control</h2>
+<p class="description">The objective was to design and build a motor-driven cart capable of traveling 10 feet forward and back without tipping a one-foot 80/20 aluminum extrusion mounted on top. Linear and rotary motion simulations were used to develop the velocity profile and determine the wheel diameter. The cart was then built and tested using Arduino-based motor speed control.</p>
+<section><h3>Final Product Demonstration</h3><div class="demo"><figure class="video"><figcaption>Physical cart testing</figcaption><video controls playsinline preload="metadata" aria-label="Physical cart testing"><source src="360finalprojectdemonstration.mp4" type="video/mp4">Your browser does not support this video. <a href="360finalprojectdemonstration.mp4">Open video</a>.</video></figure></div></section>
+<section><h3>Design Calculations</h3><p>The initial motion calculations established a theoretical maximum acceleration of approximately 32.2 in/s² and a wheel diameter of approximately 4.95 in.</p><a class="file-link" href="360finalnotes.pdf" target="_blank" rel="noopener">View handwritten design calculations (PDF)</a></section>
+<section><h3>Linear Motion Simulation</h3><div class="grid sim-grid"><figure><figcaption>Linear Velocity vs. Time</figcaption><a class="image-link" href="velocitytimeplotlinear.webp" target="_blank" rel="noopener"><img src="velocitytimeplotlinear.webp" alt="Linear Velocity vs. Time" width="1222" height="578" loading="lazy"></a></figure><figure><figcaption>Reaction Force — Front of Bar</figcaption><a class="image-link" href="Frontreactionforceplot.webp" target="_blank" rel="noopener"><img src="Frontreactionforceplot.webp" alt="Reaction Force — Front of Bar" width="1653" height="993" loading="lazy"></a></figure><figure><figcaption>Reaction Force — Rear of Bar</figcaption><a class="image-link" href="reactionforceattherearofthebar.webp" target="_blank" rel="noopener"><img src="reactionforceattherearofthebar.webp" alt="Reaction Force — Rear of Bar" width="1653" height="993" loading="lazy"></a></figure><figure class="video"><figcaption>Linear Motion Simulation Video</figcaption><video controls playsinline preload="metadata" aria-label="Linear Motion Simulation Video"><source src="linearmotionvideo1.mp4" type="video/mp4">Your browser does not support this video. <a href="linearmotionvideo1.mp4">Open video</a>.</video></figure></div></section>
+<section><h3>Rotary Motion Simulation</h3><div class="grid sim-grid"><figure><figcaption>Motor Angular Velocity vs. Time</figcaption><a class="image-link" href="rotarymotorvelocitytime.webp" target="_blank" rel="noopener"><img src="rotarymotorvelocitytime.webp" alt="Motor Angular Velocity vs. Time" width="1220" height="570" loading="lazy"></a></figure><figure><figcaption>Motor Angular Acceleration vs. Time</figcaption><a class="image-link" href="accelerationtimerotary.webp" target="_blank" rel="noopener"><img src="accelerationtimerotary.webp" alt="Motor Angular Acceleration vs. Time" width="1220" height="574" loading="lazy"></a></figure><figure><figcaption>Rotary Motor Velocity Profile — Input Table</figcaption><a class="image-link" href="rotarymtorotable.webp" target="_blank" rel="noopener"><img src="rotarymtorotable.webp" alt="Rotary Motor Velocity Profile — Input Table" width="494" height="206" loading="lazy"></a></figure><figure class="video"><figcaption>Rotary Motion Simulation Video</figcaption><video controls playsinline preload="metadata" aria-label="Rotary Motion Simulation Video"><source src="wheelcarinmotion.mp4" type="video/mp4">Your browser does not support this video. <a href="wheelcarinmotion.mp4">Open video</a>.</video></figure></div></section>
+<section><h3>Arduino Motor Speed Control</h3><p>The Arduino program uses encoder feedback and PWM output to track a time-dependent motor speed profile, including forward motion, reversal, and stopping.</p><details><summary>View Arduino source code <span>velocityTimeProfile.ino</span></summary><pre tabindex="0"><code>#include &lt;math.h&gt;
+double t0 = 0, t = 0;
+
+void setup() {
+  // put your setup code here, to run once:
+  pinMode(2, INPUT);
+  pinMode(3, INPUT);
+  pinMode(5, OUTPUT);
+  pinMode(6, OUTPUT);
+  attachInterrupt(digitalPinToInterrupt(2), readMotor, RISING);
+  Serial.begin(9600);
+  t0 = millis() / 1000.0;
+}
+const double accelerationIN = 8;
+; // in / s2
+const double xmax = 60; //in
+const double wheelRad = 2.471; // in
+const double accelerationRPM = accelerationIN / wheelRad * 9.54929658551; // in / s2 to RPM/s
+const double kd = 1.0, kp = 0.9; // kd controls for undershoot, kp controls PWM vs difference in RPM
+double kt = 1; // biases the cart to spend longer on forward run
+const uint32_t dt = 50; // ms
+const double pulsesPerRev = 20.41 * 12; 
+const double tmax = 2 * sqrt(xmax * kd /accelerationIN); // s
+const double vmaxRPM = accelerationRPM * tmax / 2; // rpm
+volatile int32_t counter = 0;
+double target = 0, error = 0;
+double v_out = 0; // setting vout lets front load speed
+void readMotor() {
+  if (digitalRead(3) == HIGH) {
+    counter++;
+  }
+  else {
+    counter--;
+  }
+}
+
+double getSpeed(){
+
+  double s = 0;
+  noInterrupts();
+  int32_t counter0 = counter;
+  interrupts();
+
+  delay(dt);
+
+  noInterrupts();
+  int32_t counter1 = counter;
+  interrupts();
+
+  s = (double(counter1) - double(counter0)) * 1000.0 / double(dt);  //pulses per second
+
+  s = s * 60.0 / pulsesPerRev ; //r.p.m
+
+  return s;
+}
+
+void loop() {
+
+  // speed conditions
+  if (t &lt; tmax / 2.0) {
+    target = accelerationRPM * t;
+  }
+  else if (t &lt; 1.5 * tmax){
+    target = vmaxRPM - accelerationRPM * (t - tmax / 2.0);
+  }
+  else if (t &lt; 2 * tmax){
+    target = -1 * vmaxRPM + accelerationRPM * (t - 1.5 * tmax);
+  }
+  else target = 0;
+  
+  double w = getSpeed();
+  if (target &gt;= 0 || (target &lt; 0 &amp;&amp; w &gt; 0)) error = target - w;
+  else if (target &lt; 0 &amp;&amp; w &lt;= 0) error = w - target;
+
+
+  // correct speed
+  v_out = constrain((v_out + kp * error),0 , 255);
+  if (target &lt; 0 &amp;&amp; w &gt; 0) v_out = 0;  // still spinning forward, wait before powering reverse
+
+  if (target &gt; 0 ){
+    // spin forward
+    analogWrite(5,v_out);
+    analogWrite(6,0);
+  }
+
+  else if (target &lt; 0){
+    // spin reversed
+    analogWrite(6,v_out);
+    analogWrite(5,0);
+  }
+  // stop
+  else if(target == 0) {
+    analogWrite(5,0);
+    analogWrite(6,0);
+  }
+  
+  t = millis()/1000.0 - t0;
+} </code></pre></details><a class="file-link" href="velocityTimeProfile.ino" download>Download source code</a></section>
+</article>
+</main>
+<footer>ENG ME 360 &nbsp;·&nbsp; Electromechanical Design</footer>
+</body></html>
