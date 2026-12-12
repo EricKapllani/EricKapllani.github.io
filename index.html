@@ -1,0 +1,369 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Engineering project portfolio for ENG ME 360 Electromechanical Design.">
+<title>Eric Kapllani | ENG ME 360 Engineering Portfolio</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="site-header"><h1>Eric Kapllani</h1><p>Boston University</p><p class="course">ENG ME 360 — Electromechanical Design</p></header>
+<main>
+<article id="project-1"><p class="eyebrow">Project 01</p><h2>Mechanism Design Project — Shipping Container Door Cover</h2>
+<section><h3>Project Objective and Constraints</h3>
+<p>The objective was to design a mechanism capable of lifting a plate covering the doors of an ISO shipping container and repositioning it horizontally on top of the container. The mechanism was designed around the dimensions of the shipping container and the required initial, intermediate, and final positions of the plate.</p>
+
+</section>
+<section><h3>Skeleton Design and Methodology</h3>
+<p>All geometric calculations were performed using MathIllustrations. The design process consisted of the following steps:</p>
+<ol><li>Establish three desired positions of the plate throughout its motion.</li><li>Identify the bottom and top connection points of the plate at each position, denoted by b<sub>1</sub>, b<sub>2</sub>, b<sub>3</sub> and t<sub>1</sub>, t<sub>2</sub>, t<sub>3</sub>, respectively.</li><li>Construct perpendicular bisectors between the first and second positions and between the first and third positions of each connection point.</li><li>Determine the two fixed pivot locations from the intersections of the corresponding perpendicular bisectors.</li><li>Use the resulting pivot locations and connection points to establish the linkage geometry and construct the mechanism in SolidWorks.</li></ol><p>The resulting mechanism allowed the plate to transition from its vertical starting position to its horizontal resting position above the container.</p>
+<p>The original MathIllustrations model was not saved due to limitations of the free subscription. The handwritten notes below document the geometric design methodology.</p>
+
+</section>
+<section><h3>Design Sketch and Calculations</h3>
+<div class="media-single"><figure><figcaption>Handwritten Mechanism Design Notes</figcaption><a class="image-link" href="mechanism-notes.webp" target="_blank" rel="noopener"><img src="mechanism-notes.webp" alt="Handwritten Mechanism Design Notes" width="1052" height="1426" loading="lazy"></a></figure></div><a class="file-link" href="Mechanism%20notes.pdf" target="_blank" rel="noopener">View handwritten mechanism design notes (PDF)</a>
+</section>
+<section><h3>SolidWorks Motion Model</h3>
+<div class="demo"><figure class="video"><figcaption>Simulation of the Plate Transitioning from the Doors to the Top of the Shipping Container</figcaption><video controls playsinline preload="metadata" aria-label="Simulation of the Plate Transitioning from the Doors to the Top of the Shipping Container"><source src="ME360HW.mp4" type="video/mp4">Your browser does not support video playback. <a href="ME360HW.mp4">Download the video</a>.</video></figure></div>
+</section>
+</article>
+<article id="project-2"><p class="eyebrow">Project 02</p><h2>Foam Plotter Exercise — 2.5 DOF Pen Plotter</h2>
+<p>Two linear actuators were positioned perpendicular to each other and controlled by the same microcontroller, providing two degrees of freedom in the X and Y directions. A third linear actuator was mounted on one of the actuators to raise and lower the pen, creating a 2.5 DOF system.</p>
+<p>Using F-Engrave to convert images into G-code, we were able to remotely control the plotter and reproduce image outlines on paper.</p>
+<section><h3>Physical Assembly</h3>
+<div class="media-single"><figure><figcaption>Assembled Foam Pen Plotter</figcaption><a class="image-link" href="foamplotterexercise.webp" target="_blank" rel="noopener"><img src="foamplotterexercise.webp" alt="Assembled Foam Pen Plotter" width="1536" height="2048" loading="lazy"></a></figure></div>
+</section>
+</article>
+<article id="project-3"><p class="eyebrow">Project 03</p><h2>Cartesian Motion Project — Automated Cake Decorating Machine</h2>
+<section><h3>Project Objective</h3>
+<p>The objective was to develop an automated system capable of efficiently applying decorative designs to cakes. Working in a three-person team, we designed and built a system that combined three stepper motors to operate two linear actuators and a frosting extrusion mechanism.</p>
+
+</section>
+<section><h3>Mechanical Design</h3>
+<p>The two linear actuators utilized belt-driven mechanisms mounted along 80/20 aluminum extrusions, allowing independent motion in two perpendicular directions.</p>
+<p>The end effector consisted of a custom-designed cage surrounding a syringe. An ACME screw drove a plate against the syringe plunger to extrude frosting. The two translational axes and the controlled extrusion mechanism formed a 2.5 DOF system.</p>
+
+</section>
+<section><h3>Initial Design Sketches</h3>
+<div class="grid sketch-grid"><figure><figcaption>Moving Base Design</figcaption><a class="image-link" href="moving-base-sketch.webp" target="_blank" rel="noopener"><img src="moving-base-sketch.webp" alt="Moving Base Design" width="987" height="1426" loading="lazy"></a></figure><figure><figcaption>Upper Gantry Design</figcaption><a class="image-link" href="upper-gantry-sketch.webp" target="_blank" rel="noopener"><img src="upper-gantry-sketch.webp" alt="Upper Gantry Design" width="1001" height="1426" loading="lazy"></a></figure></div><a class="file-link" href="Cakefrosterdrawinf.pdf" target="_blank" rel="noopener">View original design sketches (PDF)</a>
+</section>
+<section><h3>CAD Modeling and Physical Assembly</h3>
+<div class="grid build-grid"><figure><figcaption>Onshape CAD Model of the Frosting Extrusion Mechanism</figcaption><a class="image-link" href="cake-decorator-cad.webp" target="_blank" rel="noopener"><img src="cake-decorator-cad.webp" alt="Onshape CAD Model of the Frosting Extrusion Mechanism" width="782" height="906" loading="lazy"></a></figure><figure><figcaption>Completed Cake Decorating Machine</figcaption><a class="image-link" href="cake-decorator-build.webp" target="_blank" rel="noopener"><img src="cake-decorator-build.webp" alt="Completed Cake Decorating Machine" width="1536" height="2048" loading="lazy"></a></figure></div>
+</section>
+<section><h3>Prototyping and Control Strategy</h3>
+<p>Most of the initial designs for the mounts and sliding mechanisms were successful. However, excessive friction in the linear actuator carrying the end effector restricted its movement. This issue was resolved by adding a counterweight behind the end effector, allowing it to slide freely.</p>
+<p>Coordinating the three motors required extensive fine-tuning. Images were converted into G-code using F-Engrave, and a custom Python script modified the commands to account for frosting extrusion. Different motor speeds and frosting flow rates were tested until the system could consistently produce recognizable, clean designs.</p>
+
+</section>
+<section><h3>Final Product Demonstration</h3>
+<div class="demo"><figure class="video"><figcaption>Automated Cake Decorating Machine in Operation</figcaption><video controls playsinline preload="metadata" aria-label="Automated Cake Decorating Machine in Operation"><source src="cakefrosterinmotion.mp4" type="video/mp4">Your browser does not support video playback. <a href="cakefrosterinmotion.mp4">Download the video</a>.</video></figure></div>
+</section>
+<section><h3>G-code Processing and Control</h3>
+<p>The Python script processes G-code generated by F-Engrave, calculates linear and circular toolpath distances, and modifies the commands to control the amount of frosting extruded along the drawing path.</p>
+<details><summary>View Python Source Code <span>FengraveToFrosting_arcs.py</span></summary><pre tabindex="0"><code>import pandas as pd
+import numpy as np
+# define volume of frosting per inch traveled
+FrostPerDist = 1
+#how much z moves per mm traveled
+total_frost = 100 #mm
+#define the pendown dist
+PenDownZ = -2
+
+tot_dist = 0
+
+# end ratio of end effector distance traveled to inputted distance
+ScrewRatio = 8/32
+prev_x = 0
+prev_y = 0
+prev_z = 0
+
+cur_x = 0
+cur_y = 0
+cur_z = 0
+froster_z = 0
+
+# define data frame that will hold all of the schtuff
+rows = []
+
+df = pd.DataFrame(rows)
+
+import re
+
+# get&#x27;s x y and z using radix or smth
+def get_x(line):
+    match = re.search(r&quot;X([-+]?(?:\d+(?:\.\d*)?|\.\d+))&quot;, line)
+
+    if match:
+        return float(match.group(1))
+
+    return None
+
+def get_y(line):
+    match = re.search(r&quot;Y([-+]?(?:\d+(?:\.\d*)?|\.\d+))&quot;, line)
+
+    if match:
+        return float(match.group(1))
+
+    return None
+
+def get_z(line):
+    match = re.search(r&quot;Z([-+]?(?:\d+(?:\.\d*)?|\.\d+))&quot;, line)
+
+    if match:
+        return float(match.group(1))
+
+    return None
+
+def get_axis(line, axis):
+    match = re.search(
+        rf&quot;{axis}([-+]?(?:\d+(?:\.\d*)?|\.\d+))&quot;,
+        line,
+    )
+
+    if match:
+        return float(match.group(1))
+
+    return None
+
+def set_z(line, z_value):
+    z_word = f&quot;Z{z_value:.4f}&quot;
+    if re.search(r&quot;Z[-+]?(?:\d+(?:\.\d*)?|\.\d+)&quot;, line):
+        return re.sub(
+            r&quot;Z[-+]?(?:\d+(?:\.\d*)?|\.\d+)&quot;,
+            z_word,
+            line,
+            count=1,
+        )
+
+    return line.rstrip(&quot;\r\n&quot;) + f&quot; {z_word}\n&quot;
+
+
+CurLine = 0
+# updates cur_pos and prev_pos
+def parseLine(line):
+    global cur_x, cur_y, cur_z, froster_z, tot_dist, rows, prev_x, prev_y, prev_z
+
+    # technically not needed, but makes life easier and this ain&#x27;t c so who needs to optimize
+    prev_x = cur_x
+    prev_y = cur_y 
+    prev_z = cur_z
+    penDown = False # indicates of the pen is down
+
+    command = re.search(r&quot;(?:^|\s)G([0-3])(?:\s|$)&quot;, line)
+    if command:
+        g_code = int(command.group(1))
+
+        if &quot;X&quot; in line:
+            cur_x = get_x(line)
+        if &#x27;Y&#x27; in line:
+            cur_y = get_y(line)
+        if &#x27;Z&#x27; in line:
+            cur_z = get_z(line)
+
+        #check if the pen is down
+        if cur_z == PenDownZ:
+            penDown = True
+
+        if g_code in (0, 1):
+            move_dist = np.sqrt(
+                (cur_x-prev_x)**2 + (cur_y-prev_y)**2
+            )
+        else:
+            # I and J specify the arc center relative to the start position.
+            center_x = prev_x + (get_axis(line, &quot;I&quot;) or 0)
+            center_y = prev_y + (get_axis(line, &quot;J&quot;) or 0)
+            start_angle = np.arctan2(prev_y-center_y, prev_x-center_x)
+            end_angle = np.arctan2(cur_y-center_y, cur_x-center_x)
+            angle = end_angle - start_angle
+
+            if g_code == 2:  # clockwise
+                if angle &gt;= 0:
+                    angle -= 2 * np.pi
+            else:  # counterclockwise
+                if angle &lt;= 0:
+                    angle += 2 * np.pi
+
+            radius = np.hypot(prev_x-center_x, prev_y-center_y)
+            arc_dist = radius * abs(angle)
+            move_dist = np.hypot(arc_dist, cur_z-prev_z)
+
+        tot_dist += move_dist
+        if penDown:
+            froster_z += move_dist * FrostPerDist * ScrewRatio
+
+        updated_command = set_z(line, froster_z)
+        rows.append({
+            &quot;gcode&quot;: line.rstrip(&quot;\r\n&quot;),
+            &quot;x&quot;: cur_x,
+            &quot;y&quot;: cur_y,
+            &quot;z&quot;: cur_z,
+            &quot;distance_moved&quot;: move_dist,
+            &quot;pen_down&quot;: penDown,
+            &quot;z_command&quot;: froster_z,
+            &quot;updated_gcode&quot;: updated_command.rstrip(&quot;\r\n&quot;),
+        })
+        return updated_command
+    return False
+    
+filename = input(&quot;Enter the name of the gcode file: &quot;)
+
+with open(filename, &quot;r&quot;) as originalFile, open(
+    &quot;frosting_&quot; + filename, &quot;w&quot;
+) as newFile:
+    for line_num, line in enumerate(originalFile):
+        CurLine = line_num
+        updated_command = parseLine(line)
+        if updated_command is False:
+            updated_command = line
+        newFile.write(updated_command.rstrip(&quot;\r\n&quot;) + &quot;\n&quot;)
+
+df = pd.DataFrame(rows)
+df.to_csv(&quot;debug_&quot; + filename, index=False)
+# see if we have enough frosting
+
+print(f&quot;Total distance traveled: {tot_dist:.4f} inches&quot;)
+print(f&quot;Total frosting used: {tot_dist * FrostPerDist:.4f} inches&quot;)
+if tot_dist * FrostPerDist &gt; total_frost:
+    FrostPerDist = total_frost / tot_dist # just use less I guess lol</code></pre></details><a class="file-link" href="FengraveToFrosting_arcs.py" download>Download Python Source Code</a>
+</section>
+</article>
+<article id="project-4"><p class="eyebrow">Project 04</p><h2>Motor Speed Control — Final Project</h2>
+<section><h3>Project Objective</h3>
+<p>The objective was to design and build a motor-driven cart capable of traveling 10 feet forward and returning to its starting position without tipping a vertically positioned, one-foot-long 80/20 aluminum extrusion.</p>
+
+</section>
+<section><h3>Phase 1 — Theoretical Calculations</h3>
+<p>The first phase consisted of calculating the theoretical maximum acceleration before tipping occurred, based on the bar&#x27;s dimensions of 1 × 1 × 12 inches.</p>
+<p>The theoretical maximum acceleration was calculated to be approximately 32.2 in/s². These calculations were used to establish the desired velocity profile and travel time.</p>
+<div class="media-single"><figure><figcaption>Handwritten Design Calculations</figcaption><a class="image-link" href="cart-calculations.webp" target="_blank" rel="noopener"><img src="cart-calculations.webp" alt="Handwritten Design Calculations" width="1008" height="1426" loading="lazy"></a></figure></div><a class="file-link" href="360finalnotes.pdf" target="_blank" rel="noopener">View handwritten design calculations (PDF)</a>
+</section>
+<section><h3>Phase 2 — SolidWorks Assembly</h3>
+<p>A SolidWorks assembly of the cart was created. To fully constrain the aluminum bar relative to the cart, all six degrees of freedom were removed through a series of carefully selected mates while avoiding redundant constraints.</p>
+
+</section>
+<section><h3>Phase 3 — Linear Motion Simulation</h3>
+<p>A motion simulation was developed in SolidWorks using a simplified cart assembly without wheels. A linear motor was applied using the velocity and time data points obtained from the theoretical calculations.</p>
+<div class="grid sim-grid"><figure><figcaption>Linear Velocity vs. Time</figcaption><a class="image-link" href="velocitytimeplotlinear.webp" target="_blank" rel="noopener"><img src="velocitytimeplotlinear.webp" alt="Linear Velocity vs. Time" width="1222" height="578" loading="lazy"></a></figure><figure class="video"><figcaption>Linear Motion Simulation Video</figcaption><video controls playsinline preload="metadata" aria-label="Linear Motion Simulation Video"><source src="linearmotionvideo1.mp4" type="video/mp4">Your browser does not support video playback. <a href="linearmotionvideo1.mp4">Download the video</a>.</video></figure></div>
+</section>
+<section><h3>Phase 4 — Rotary Motion Simulation</h3>
+<p>The linear motor was replaced with a rotary motor to more accurately represent the physical operating conditions of the cart.</p>
+
+</section>
+<section><h3>Phase 5 — Wheel Sizing and Reaction Force Analysis</h3>
+<p>Angular velocity data points were calculated, and the theoretical wheel diameter was determined to be approximately 4.97 inches.</p>
+<p>Once the rotary motion simulation was functional, gravity and contact forces were introduced into the motion analysis to evaluate the reaction forces acting on the bar. The front reaction force approached zero during acceleration, indicating that the system was operating near the theoretical tipping threshold.</p>
+<div class="grid sim-grid"><figure><figcaption>Rotary Motor Velocity Input Table</figcaption><a class="image-link" href="rotarymtorotable.webp" target="_blank" rel="noopener"><img src="rotarymtorotable.webp" alt="Rotary Motor Velocity Input Table" width="494" height="206" loading="lazy"></a></figure><figure><figcaption>Angular Velocity vs. Time</figcaption><a class="image-link" href="rotarymotorvelocitytime.webp" target="_blank" rel="noopener"><img src="rotarymotorvelocitytime.webp" alt="Angular Velocity vs. Time" width="1220" height="570" loading="lazy"></a></figure><figure><figcaption>Angular Acceleration vs. Time</figcaption><a class="image-link" href="accelerationtimerotary.webp" target="_blank" rel="noopener"><img src="accelerationtimerotary.webp" alt="Angular Acceleration vs. Time" width="1220" height="574" loading="lazy"></a></figure><figure><figcaption>Reaction Force at the Front of the Bar</figcaption><a class="image-link" href="Frontreactionforceplot.webp" target="_blank" rel="noopener"><img src="Frontreactionforceplot.webp" alt="Reaction Force at the Front of the Bar" width="1653" height="993" loading="lazy"></a></figure><figure><figcaption>Reaction Force at the Rear of the Bar</figcaption><a class="image-link" href="reactionforceattherearofthebar.webp" target="_blank" rel="noopener"><img src="reactionforceattherearofthebar.webp" alt="Reaction Force at the Rear of the Bar" width="1653" height="993" loading="lazy"></a></figure><figure class="video"><figcaption>Rotary Motion Simulation Video</figcaption><video controls playsinline preload="metadata" aria-label="Rotary Motion Simulation Video"><source src="wheelcarinmotion.mp4" type="video/mp4">Your browser does not support video playback. <a href="wheelcarinmotion.mp4">Download the video</a>.</video></figure></div>
+</section>
+<section><h3>Phase 6 — Physical Construction, Control, and Testing</h3>
+<p>The physical cart was constructed using a wooden base, fasteners, and custom 3D-printed components, including the wheels.</p>
+<p>The theoretical velocity profile was implemented through an Arduino script to control the motor. Through iterative testing, the motor speed was adjusted to determine the maximum practical operating velocity without tipping the bar. As demonstrated in the final testing video, the cart successfully traveled the required distance and returned without the bar tipping.</p>
+
+</section>
+<section><h3>Arduino Motor Speed Control</h3>
+<details><summary>View Arduino Source Code <span>velocityTimeProfile.ino</span></summary><pre tabindex="0"><code>#include &lt;math.h&gt;
+double t0 = 0, t = 0;
+
+void setup() {
+  // put your setup code here, to run once:
+  pinMode(2, INPUT);
+  pinMode(3, INPUT);
+  pinMode(5, OUTPUT);
+  pinMode(6, OUTPUT);
+  attachInterrupt(digitalPinToInterrupt(2), readMotor, RISING);
+  Serial.begin(9600);
+  t0 = millis() / 1000.0;
+}
+const double accelerationIN = 8;
+; // in / s2
+const double xmax = 60; //in
+const double wheelRad = 2.471; // in
+const double accelerationRPM = accelerationIN / wheelRad * 9.54929658551; // in / s2 to RPM/s
+const double kd = 1.0, kp = 0.9; // kd controls for undershoot, kp controls PWM vs difference in RPM
+double kt = 1; // biases the cart to spend longer on forward run
+const uint32_t dt = 50; // ms
+const double pulsesPerRev = 20.41 * 12; 
+const double tmax = 2 * sqrt(xmax * kd /accelerationIN); // s
+const double vmaxRPM = accelerationRPM * tmax / 2; // rpm
+volatile int32_t counter = 0;
+double target = 0, error = 0;
+double v_out = 0; // setting vout lets front load speed
+void readMotor() {
+  if (digitalRead(3) == HIGH) {
+    counter++;
+  }
+  else {
+    counter--;
+  }
+}
+
+double getSpeed(){
+
+  double s = 0;
+  noInterrupts();
+  int32_t counter0 = counter;
+  interrupts();
+
+  delay(dt);
+
+  noInterrupts();
+  int32_t counter1 = counter;
+  interrupts();
+
+  s = (double(counter1) - double(counter0)) * 1000.0 / double(dt);  //pulses per second
+
+  s = s * 60.0 / pulsesPerRev ; //r.p.m
+
+  return s;
+}
+
+void loop() {
+
+  // speed conditions
+  if (t &lt; tmax / 2.0) {
+    target = accelerationRPM * t;
+  }
+  else if (t &lt; 1.5 * tmax){
+    target = vmaxRPM - accelerationRPM * (t - tmax / 2.0);
+  }
+  else if (t &lt; 2 * tmax){
+    target = -1 * vmaxRPM + accelerationRPM * (t - 1.5 * tmax);
+  }
+  else target = 0;
+  
+  double w = getSpeed();
+  if (target &gt;= 0 || (target &lt; 0 &amp;&amp; w &gt; 0)) error = target - w;
+  else if (target &lt; 0 &amp;&amp; w &lt;= 0) error = w - target;
+
+
+  // correct speed
+  v_out = constrain((v_out + kp * error),0 , 255);
+  if (target &lt; 0 &amp;&amp; w &gt; 0) v_out = 0;  // still spinning forward, wait before powering reverse
+
+  if (target &gt; 0 ){
+    // spin forward
+    analogWrite(5,v_out);
+    analogWrite(6,0);
+  }
+
+  else if (target &lt; 0){
+    // spin reversed
+    analogWrite(6,v_out);
+    analogWrite(5,0);
+  }
+  // stop
+  else if(target == 0) {
+    analogWrite(5,0);
+    analogWrite(6,0);
+  }
+  
+  t = millis()/1000.0 - t0;
+} </code></pre></details><a class="file-link" href="velocityTimeProfile.ino" download>Download Arduino Source Code</a>
+</section>
+<section><h3>Final Product Demonstration</h3>
+<div class="demo"><figure class="video"><figcaption>Physical Cart Testing and Demonstration</figcaption><video controls playsinline preload="metadata" aria-label="Physical Cart Testing and Demonstration"><source src="360finalprojectdemonstration.mp4" type="video/mp4">Your browser does not support video playback. <a href="360finalprojectdemonstration.mp4">Download the video</a>.</video></figure></div>
+</section>
+</article>
+</main>
+</body>
+</html>
